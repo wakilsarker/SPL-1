@@ -48,12 +48,65 @@ public class MainMenu {
             }
         }
     }
-    private void patientMenu(){while(true){
-        title("PATIENT ");
-        System.out.println("1. Register Patient\n2. View All Patients\n3. Search Patient\n4. Update Patient\n5. Delete Patient\n6. View Patient History\n0. Back");switch(Input.number("Choice: ")){case 1:patients.register();break;case 2:patients.view();break;case 3:patients.search();break;case 4:patients.update();break;case 5:patients.delete();break;case 6:records.patientHistory();break;case 0:return;default:System.out.println("Invalid option.");}pause();}}
-    private void doctorMenu(){while(true){title("DOCTOR ");System.out.println("1. Add Doctor\n2. View Doctors\n3. Search Doctor\n4. Update Doctor\n5. Delete Doctor\n0. Back");switch(Input.number("Choice: ")){case 1:doctors.add();break;case 2:doctors.view();break;case 3:doctors.search();break;case 4:doctors.update();break;case 5:doctors.delete();break;case 0:return;default:System.out.println("Invalid option.");}pause();}}
-    private void appointmentMenu(){while(true){title("APPOINTMENT ");System.out.println("1. Schedule Appointment\n2. View Appointments\n3. Mark Completed\n4. Cancel Appointment\n0. Back");switch(Input.number("Choice: ")){case 1:appointments.schedule();break;case 2:appointments.view();break;case 3:appointments.complete();break;case 4:appointments.cancel();break;case 0:return;default:System.out.println("Invalid option.");}pause();}}
-    private void recordMenu(){while(true){title("HEALTH REPORTS");System.out.println("1. Add Health Report\n2. View All Reports\n3. Search Reports\n4. View Patient Report History\n5. Update Health Report\n0. Back");switch(Input.number("Choice: ")){case 1:records.add();break;case 2:records.view();break;case 3:records.search();break;case 4:records.patientHistory();break;case 5:records.update();break;case 0:return;default:System.out.println("Invalid option.");}pause();}}
+    private void patientMenu(){
+        while(true){
+            title("PATIENT ");
+            System.out.println("1. Register Patient\n2. View All Patients\n3. Search Patient\n4. Update Patient\n5. Delete Patient\n6. View Patient History\n0. Back");
+            switch(Input.number("Choice: ")){
+                case 1:patients.register();break;
+                case 2:patients.view();break;
+                case 3:patients.search();break;
+                case 4:patients.update();break;
+                case 5:patients.delete();break;
+                case 6:records.patientHistory();break;
+                case 0:return;default:System.out.println("Invalid option.");
+            }
+            pause();
+        }
+    }
+    private void doctorMenu(){
+        while(true){
+            title("DOCTOR ");
+            System.out.println("1. Add Doctor\n2. View Doctors\n3. Search Doctor\n4. Update Doctor\n5. Delete Doctor\n0. Back");
+            switch(Input.number("Choice: ")){
+                case 1:doctors.add();break;
+                case 2:doctors.view();break;
+                case 3:doctors.search();break;
+                case 4:doctors.update();break;
+                case 5:doctors.delete();break;
+                case 0:return;default:System.out.println("Invalid option.");
+            }
+            pause();
+        }
+    }
+    private void appointmentMenu(){
+        while(true){
+            title("APPOINTMENT ");
+            System.out.println("1. Schedule Appointment\n2. View Appointments\n3. Mark Completed\n4. Cancel Appointment\n0. Back");
+            switch(Input.number("Choice: ")){
+                case 1:appointments.schedule();break;
+                case 2:appointments.view();break;
+                case 3:appointments.complete();break;
+                case 4:appointments.cancel();break;
+                case 0:return;default:System.out.println("Invalid option.");
+            }
+            pause();
+        }
+    }
+    private void recordMenu(){
+        while(true){
+            title("HEALTH REPORTS");System.out.println("1. Add Health Report\n2. View All Reports\n3. Search Reports\n4. View Patient Report History\n5. Update Health Report\n0. Back");
+            switch(Input.number("Choice: ")){
+                case 1:records.add();break;
+                case 2:records.view();break;
+                case 3:records.search();break;
+                case 4:records.patientHistory();break;
+                case 5:records.update();break;
+                case 0:return;default:System.out.println("Invalid option.");
+            }
+            pause();
+        }
+    }
     private void prescriptionMenu(){while(true){title("PRESCRIPTION ");System.out.println("1. Make Prescription & Health Report\n2. View Prescriptions\n3. Search Prescriptions\n4. View Patient Report History\n0. Back");switch(Input.number("Choice: ")){case 1:prescriptions.makePrescriptionAndHealthReport();break;case 2:prescriptions.view();break;case 3:prescriptions.search();break;case 4:records.patientHistory();break;case 0:return;default:System.out.println("Invalid option.");}pause();}}
     private void labMenu(){while(true){title("LABORATORY ");System.out.println("1. Add Lab Test\n2. View Lab Tests\n3. Enter Lab Result\n4. View Lab Results\n0. Back");switch(Input.number("Choice: ")){case 1:laboratory.addTest();break;case 2:laboratory.viewTests();break;case 3:laboratory.addResult();break;case 4:laboratory.viewResults();break;case 0:return;default:System.out.println("Invalid option.");}pause();}}
     private void pharmacyMenu(){while(true){title("PHARMACY ");System.out.println("1. Add Medicine\n2. View Medicines\n3. Search Medicine\n4. Update Stock\n5. Dispense Medicine\n0. Back");switch(Input.number("Choice: ")){case 1:pharmacy.add();break;case 2:pharmacy.view();break;case 3:pharmacy.search();break;case 4:pharmacy.updateStock();break;case 5:pharmacy.dispense();break;case 0:return;default:System.out.println("Invalid option.");}pause();}}
