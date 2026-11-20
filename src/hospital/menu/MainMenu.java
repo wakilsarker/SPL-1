@@ -118,5 +118,6 @@ public class MainMenu {
         String userLine = "       User: " + username + (role.isBlank() ? "" : " (" + role + ")");
         System.out.println("\n========================================\n       " + text + "\n" + userLine + "\n========================================");
     }
-    private void pause(){Input.pause();}
+    private void pause(){Input.pause();
+    }
 }
