@@ -1,12 +1,63 @@
 package hospital.service;
 
 import hospital.util.*;
+
 import java.util.*;
 
 public class BedService extends TableService {
     private final PatientService patients;
-    public BedService(PatientService p){super("data/beds.csv","B","Bed","Ward","Bed number","Status","Patient ID");patients=p;}
-    public void assign(){String id=Input.text("Bed ID: "),patient=Input.text("Patient ID: ");if(!patients.exists(patient)){System.out.println("Patient not found.");return;}List<String[]>updated=new ArrayList<>();boolean done=false;for(String[]r:rows()){if(r.length>=5&&r[0].equalsIgnoreCase(id)){if(!"Available".equalsIgnoreCase(r[3])){System.out.println("Bed is not available.");return;}r[3]="Occupied";r[4]=patient;done=true;}updated.add(r);}if(done)CsvUtil.writeAll(file,updated);System.out.println(done?"Bed assigned.":"Bed not found.");}
-    public void release(){String id=Input.text("Bed ID: ");List<String[]>updated=new ArrayList<>();boolean done=false;for(String[]r:rows()){if(r.length>=5&&r[0].equalsIgnoreCase(id)){r[3]="Available";r[4]="-";done=true;}updated.add(r);}if(done)CsvUtil.writeAll(file,updated);System.out.println(done?"Bed released.":"Bed not found.");}
-    public void available(){List<String[]>found=new ArrayList<>();for(String[]r:rows())if(r.length>=4&&"Available".equalsIgnoreCase(r[3]))found.add(r);print(found);}
+
+    public BedService(PatientService patients) {
+        super("data/beds.csv", "B", "Bed", "Ward", "Bed number", "Status", "Patient ID");
+        this.patients = patients;
+    }
+
+    public void assign() {
+        String id = Input.text("Bed ID: "), patient = Input.text("Patient ID: ");
+        if (!patients.exists(patient)) {
+            Input.reject("Patient not found.");
+            return;
+        }
+        List<String[]> updated = new ArrayList<>();
+        boolean found = false;
+        for (String[] row : rows()) {
+            if (row.length >= 5 && row[0].equalsIgnoreCase(id)) {
+                if (!"Available".equalsIgnoreCase(row[3])) {
+                    Input.reject("Bed is not available.");
+                    return;
+                }
+                row[3] = "Occupied";
+                row[4] = patient;
+                found = true;
+            }
+            updated.add(row);
+        }
+        if (found) CsvUtil.writeAll(file, updated);
+        if (found) Input.println("Bed assigned.");
+        else Input.reject("Bed not found.");
+    }
+
+    public void release() {
+        String id = Input.text("Bed ID: ");
+        List<String[]> updated = new ArrayList<>();
+        boolean found = false;
+        for (String[] row : rows()) {
+            if (row.length >= 5 && row[0].equalsIgnoreCase(id)) {
+                row[3] = "Available";
+                row[4] = "-";
+                found = true;
+            }
+            updated.add(row);
+        }
+        if (found) CsvUtil.writeAll(file, updated);
+        if (found) Input.println("Bed released.");
+        else Input.reject("Bed not found.");
+    }
+
+    public void available() {
+        List<String[]> found = new ArrayList<>();
+        for (String[] row : rows())
+            if (row.length >= 4 && "Available".equalsIgnoreCase(row[3])) found.add(row);
+        print(found);
+    }
 }

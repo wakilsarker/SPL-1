@@ -1,6 +1,5 @@
 package hospital.auth;
 
-
 public final class UserAccount {
     private final String username;
     private final String role;
@@ -10,11 +9,11 @@ public final class UserAccount {
         this.role = role;
     }
 
-    public String username() { 
-        return username; 
+    public String username() {
+        return username;
     }
+
     public String role() {
-        return role; 
+        return role;
     }
-    
 }
